@@ -344,6 +344,10 @@
     "name": "Поко"
   },
   {
+    "id": "rey",
+    "name": "Rey"
+  },
+  {
     "id": "rico",
     "name": "Рико"
   },
@@ -354,6 +358,10 @@
   {
     "id": "rt",
     "name": "Р-Т"
+  },
+  {
+    "id": "ruby",
+    "name": "Ruby"
   },
   {
     "id": "ruffs",
@@ -406,6 +414,10 @@
   {
     "id": "tara",
     "name": "Тара"
+  },
+  {
+    "id": "thunder_frogs",
+    "name": "Thunder Frogs"
   },
   {
     "id": "tick",
