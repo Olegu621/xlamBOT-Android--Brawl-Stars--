@@ -71,3 +71,22 @@ def apply(pages):
     pages['updates']['modified'] = '2026-12-12'
     pages['en']['body'] = '<section id="v1463" class="guide-card"><p>Dec 12, 2026 · Android 1.4.63</p><h2>Rey in BrawlerRules and the Bling fix</h2><p>With Plus, enable BrawlerRules in Behavior to let Rey hold aim on a target and retreat at close range. Ruby and Thunder Frogs use the standard tactics.</p><p>Fixed a stall after receiving Bling. The bot checks the heading and coin icon on a fresh frame before tapping.</p><p><a href="https://github.com/Olegu621/xlamBOT-Android--Brawl-Stars--/releases/download/v1.4.63/xlamBOT.apk">Download APK 1.4.63 →</a></p></section>' + pages['en']['body']
     pages['en']['modified'] = '2026-12-12'
+
+    apk76 = 'https://github.com/Olegu621/xlamBOT-Android--Brawl-Stars--/releases/download/v1.4.76/xlamBOT.apk'
+    pages['updates']['body'] = f"""<section id="v1476" class="guide-card"><p>17.12.2026 · Android 1.4.76</p>
+<h2>Обход стен и выстрелы на упреждение</h2>
+<p>Бот проверяет пространство вокруг бойца на каждом свежем кадре. Так он быстрее замечает синие блоки со стрелками и черепами. Если стену разрушили, бот заново проверяет проход.</p>
+<ul><li>В узких проходах бот выбирает угол входа и проверяет, сможет ли повернуть за стеной. У края газа он ищет выход с учётом воды и препятствий.</li>
+<li>AutoAim отменяет выстрел, если стена закрывает точку упреждения. При смене цели бот учитывает движение нового противника.</li>
+<li>Бот точнее отличает союзников от щитов и реже принимает ящики у кнопок управления за врагов.</li></ul>
+<p>Проверили два боя в Trio Showdown на LDPlayer. Бот сам вышел с обоих экранов результатов. У самого края газа ещё возможна короткая пауза перед обходом.</p>
+<p><a href="{apk76}">Скачать APK 1.4.76 →</a></p></section>""" + pages['updates']['body']
+    pages['en']['body'] = f"""<section id="v1476" class="guide-card"><p>Dec 17, 2026 · Android 1.4.76</p>
+<h2>Moving around walls and leading shots</h2>
+<p>xlamBOT checks the area around your brawler on each fresh frame. It spots nearby blue blocks marked with arrows and skulls, then checks the route again when a wall breaks.</p>
+<ul><li>In tight gaps, the bot checks whether it can turn past the wall. It accounts for water and obstacles when finding a way out of the gas.</li>
+<li>AutoAim cancels a shot if a wall blocks the predicted point of impact. When switching targets, it uses the new opponent’s movement.</li>
+<li>The bot is less likely to mistake shields for teammates or boxes near the controls for enemies.</li></ul>
+<p>In two Trio Showdown matches on LDPlayer, the bot left both results screens on its own. It can still pause briefly near the gas before finding a way around a wall.</p>
+<p><a href="{apk76}">Download APK 1.4.76 →</a></p></section>""" + pages['en']['body']
+    pages['updates']['modified'] = pages['en']['modified'] = '2026-12-17'

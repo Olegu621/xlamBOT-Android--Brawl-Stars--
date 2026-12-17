@@ -5,7 +5,7 @@ from urllib.parse import urlparse, unquote
 from collections import Counter
 import json,re
 import xml.etree.ElementTree as ET
-from build_guides import PAGES
+from build_guides import APK, PAGES, REPO
 from manual_content import CHAPTERS
 
 ROOT=Path(__file__).resolve().parent.parent
@@ -87,7 +87,18 @@ def check():
     font_dir=ROOT/'docs/assets/fonts'
     for name in re.findall(r'url\(([^)]+)\)',(font_dir/'fonts.css').read_text(encoding='utf-8')):
         assert (font_dir/name).read_bytes().startswith(b'wOF2'),name
-    assert (ROOT/'docs/index.html').read_text(encoding='utf-8').count('name="google-site-verification"')==1
+    home=(ROOT/'docs/index.html').read_text(encoding='utf-8')
+    assert home.count('name="google-site-verification"')==1
+    versions=re.findall(r'data-version>([0-9.]+)<',home)
+    assert len(versions)>=2 and len(set(versions))==1, 'Release labels disagree'
+    version=versions[0]
+    assert re.findall(r'data-apk\s+href="([^"]+)"',home)==[APK], 'Main download must follow Latest'
+    assert f'data-release href="{REPO}/releases/tag/v{version}"' in home
+    anchor='v'+version.replace('.','')
+    assert f'updates/#{anchor}' in home
+    for slug in ('updates','en'):
+        page=pages[(ROOT/'docs'/slug/'index.html').resolve()]
+        assert anchor in page.ids and f'{REPO}/releases/download/v{version}/xlamBOT.apk' in page.links,slug
     catalog=json.loads((ROOT/'tools/brawlers.json').read_text(encoding='utf-8'))
     identities=[item['id'] for item in catalog]
     assert len(identities)==len(set(identities)) and 'vince' in identities

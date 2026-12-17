@@ -8,13 +8,13 @@
 
 **[▶ Watch 17 seconds of actual gameplay](https://olegu621.github.io/xlamBOT-Android--Brawl-Stars--/watch/)** — a recorded example, not a guaranteed result. No root or permanently connected PC is required. Keep Brawl Stars visible.
 
-## Current release: 1.4.63
+## Current release: 1.4.76
 
-With Plus, enable BrawlerRules in Behavior to let Rey hold aim on a target and retreat at close range. Ruby and Thunder Frogs use the standard tactics.
+The bot checks for walls near your brawler on each fresh frame. It spots blue blocks more reliably, adjusts its approach to narrow gaps and checks for water and obstacles on the way out of the gas.
 
-Fixed a stall after receiving Bling. The bot checks the heading and coin icon on a fresh frame before tapping.
+AutoAim cancels a shot when a wall blocks the predicted point of impact. It uses the new opponent’s movement when switching targets.
 
-[Download APK 1.4.63](https://github.com/Olegu621/xlamBOT-Android--Brawl-Stars--/releases/download/v1.4.63/xlamBOT.apk) · [Release notes](https://olegu621.github.io/xlamBOT-Android--Brawl-Stars--/updates/#v1463).
+[Download APK 1.4.76](https://github.com/Olegu621/xlamBOT-Android--Brawl-Stars--/releases/download/v1.4.76/xlamBOT.apk) · [Release notes](https://olegu621.github.io/xlamBOT-Android--Brawl-Stars--/en/#v1476).
 
 [▶ Version 1.2.5 playing a real match — a vertical clip without music](docs/assets/promo-125.mp4).
 
