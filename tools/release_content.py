@@ -90,3 +90,24 @@ def apply(pages):
 <p>In two Trio Showdown matches on LDPlayer, the bot left both results screens on its own. It can still pause briefly near the gas before finding a way around a wall.</p>
 <p><a href="{apk76}">Download APK 1.4.76 →</a></p></section>""" + pages['en']['body']
     pages['updates']['modified'] = pages['en']['modified'] = '2026-12-17'
+
+    apk83 = 'https://github.com/Olegu621/xlamBOT-Android--Brawl-Stars--/releases/download/v1.4.83/xlamBOT.apk'
+    pages['updates']['body'] = f"""<section id="v1483" class="guide-card"><p>18.12.2026 · Android 1.4.83 · Стабильная версия</p>
+<h2>Обход препятствий и возвращение в бой</h2>
+<p>Если боец упёрся в стену у газа, бот проверяет, сдвинулся ли он после команды. При застревании бот перехватывает джойстик и ищет безопасный обход. В узких проходах он проверяет путь и до поворота, и за углом.</p>
+<ul><li>Когда полоска здоровья становится жёлтой, бот может продолжить движение. Для этого нужны свежий кадр и подтверждение позиции за последнюю секунду.</li>
+<li>В Trio Showdown бот точнее определяет конец боя и возрождение. Он проверяет, что управление вернулось к своему бойцу.</li>
+<li>Если при выборе бойца открылся профиль, бот проверяет кнопку HOME, возвращается в лобби и продолжает выбор.</li>
+<li>С BrawlerRules в Plus Булл быстрее меняет направление, когда появляется враг или пропадает поддержка союзника. Перед сближением и рывком он проверяет, нет ли на пути воды.</li></ul>
+<p>В двух матчах Trio Showdown за Glowy на LDPlayer команда заняла второе и первое места. Оба раза бот сам вернулся в лобби и начал следующий матч.</p>
+<p><a href="{apk83}">Скачать APK 1.4.83 →</a></p></section>""" + pages['updates']['body']
+    pages['en']['body'] = f"""<section id="v1483" class="guide-card"><p>Dec 18, 2026 · Android 1.4.83 · Stable release</p>
+<h2>Getting around obstacles and back into the match</h2>
+<p>When a brawler runs into a wall near the gas, the bot checks whether the movement command worked. If the brawler is stuck, the bot resets the joystick and looks for a safe detour. In narrow passages, it checks both the approach and the path around the corner.</p>
+<ul><li>If the health bar flashes yellow, the bot can keep moving as long as it has a fresh frame and confirmed the brawler’s position within the last second.</li>
+<li>In Trio Showdown, the bot distinguishes respawns from match endings more reliably and checks that you have regained control of your brawler.</li>
+<li>If the profile opens during brawler selection, the bot verifies the HOME button, returns to the lobby and resumes selection.</li>
+<li>With BrawlerRules in Plus, Bull changes direction sooner when an enemy appears or a teammate moves away. He checks for water before advancing with teammates or charging.</li></ul>
+<p>Playing Glowy on LDPlayer, the team placed second and first in two Trio Showdown matches. The bot returned to the lobby and started another match both times.</p>
+<p><a href="{apk83}">Download APK 1.4.83 →</a></p></section>""" + pages['en']['body']
+    pages['updates']['modified'] = pages['en']['modified'] = '2026-12-18'

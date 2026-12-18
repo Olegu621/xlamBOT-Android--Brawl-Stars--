@@ -8,13 +8,13 @@
 
 **[▶ Watch 17 seconds of actual gameplay](https://olegu621.github.io/xlamBOT-Android--Brawl-Stars--/watch/)** — a recorded example, not a guaranteed result. No root or permanently connected PC is required. Keep Brawl Stars visible.
 
-## Current release: 1.4.76
+## Stable release 1.4.83
 
-The bot checks for walls near your brawler on each fresh frame. It spots blue blocks more reliably, adjusts its approach to narrow gaps and checks for water and obstacles on the way out of the gas.
+When a brawler gets stuck against a wall near the gas, the bot checks for movement, resets the joystick and looks for a safe route. It also distinguishes respawns from match endings more reliably in Trio Showdown.
 
-AutoAim cancels a shot when a wall blocks the predicted point of impact. It uses the new opponent’s movement when switching targets.
+If the profile opens during brawler selection, the bot returns to the lobby and resumes selection. Bull’s BrawlerRules (Plus) now check for water before advancing with teammates or charging.
 
-[Download APK 1.4.76](https://github.com/Olegu621/xlamBOT-Android--Brawl-Stars--/releases/download/v1.4.76/xlamBOT.apk) · [Release notes](https://olegu621.github.io/xlamBOT-Android--Brawl-Stars--/en/#v1476).
+[Download APK 1.4.83](https://github.com/Olegu621/xlamBOT-Android--Brawl-Stars--/releases/download/v1.4.83/xlamBOT.apk) · [Release notes](https://olegu621.github.io/xlamBOT-Android--Brawl-Stars--/en/#v1483).
 
 [▶ Version 1.2.5 playing a real match — a vertical clip without music](docs/assets/promo-125.mp4).
 

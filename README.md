@@ -7,7 +7,7 @@
 Бесплатный Android APK: распознавание экрана, движение, атаки, три стиля игры и очередь бойцов.
 
 [![Android 8+](https://img.shields.io/badge/Android-8%2B-3ddc84?logo=android&logoColor=white)](https://olegu621.github.io/xlamBOT-Android--Brawl-Stars--/compatibility/)
-[![APK 1.4.76](https://img.shields.io/badge/APK-1.4.76-c4ff52)](https://github.com/Olegu621/xlamBOT-Android--Brawl-Stars--/releases/latest/download/xlamBOT.apk)
+[![APK 1.4.83](https://img.shields.io/badge/APK-1.4.83-c4ff52)](https://github.com/Olegu621/xlamBOT-Android--Brawl-Stars--/releases/latest/download/xlamBOT.apk)
 [![Telegram](https://img.shields.io/badge/Telegram-%40xlamModz-26a5e4?logo=telegram&logoColor=white)](https://t.me/xlamModz)
 [![Website checks](https://github.com/Olegu621/xlamBOT-Android--Brawl-Stars--/actions/workflows/website.yml/badge.svg)](https://github.com/Olegu621/xlamBOT-Android--Brawl-Stars--/actions/workflows/website.yml)
 
@@ -21,13 +21,13 @@
 
 Видео показывает движение и атаки с работающей панелью. Это отдельная запись, а не обещание такого же результата в каждом матче. Игра остаётся видимой; root и постоянно подключённый ПК не нужны.
 
-## Актуальная версия: 1.4.76
+## Стабильная версия 1.4.83
 
-Бот проверяет стены рядом с бойцом на каждом свежем кадре. Он лучше замечает синие блоки, точнее входит в узкие проходы и ищет выход из газа с учётом воды и препятствий.
+Если боец упёрся в стену рядом с газом, бот проверяет движение, перехватывает джойстик и ищет безопасный обход. В Trio Showdown он точнее определяет момент возрождения и конец боя.
 
-AutoAim отменяет выстрел, если стена перекрывает точку упреждения. При смене цели бот учитывает движение нового противника.
+Если при выборе бойца открылся профиль, бот возвращается в лобби и продолжает выбор. В BrawlerRules для Булла (Plus) улучшили сближение с противником и проверку пути перед рывком.
 
-[Скачать APK 1.4.76](https://github.com/Olegu621/xlamBOT-Android--Brawl-Stars--/releases/download/v1.4.76/xlamBOT.apk) · [Что нового](https://olegu621.github.io/xlamBOT-Android--Brawl-Stars--/updates/#v1476)
+[Скачать APK 1.4.83](https://github.com/Olegu621/xlamBOT-Android--Brawl-Stars--/releases/download/v1.4.83/xlamBOT.apk) · [Что нового](https://olegu621.github.io/xlamBOT-Android--Brawl-Stars--/updates/#v1483)
 
 Сохранено из 1.2.2:
 
