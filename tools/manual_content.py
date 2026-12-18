@@ -544,7 +544,7 @@ CHAPTERS = [{'slug': 'guide-start',
                 'отчёт.</p>'),
                ('version',
                 'Версия руководства и актуальность',
-                f'<p>Текущая версия — <strong>{VERSION}</strong>. Инструкции описывают меню линейки 1.2, Autododge Free/Plus, бесплатную смену по +N '
+                f'<p>Руководство составлено для <strong>{VERSION}</strong>. Проверь <a href="../updates/">последние изменения</a>. Здесь описаны смена бойца по цели в кубках '
                 'и рефералку без пробного периода. Раздел обновления дополнен 27.10.2026. Старые статьи и записи игры могут показывать предыдущий '
                 'внешний вид.</p><p><a href="../updates/#v126">Изменения 1.2.6: запуск CPU и отдельная проверка ускорения →</a>. '
                 'Если в твоём APK другие названия, сначала проверь номер версии.</p>')]}]
@@ -570,7 +570,7 @@ def pages():
         for anchor,title,body in chapter['sections']:
             plain=escape(re.sub('<[^>]+>',' ',body))
             search.append(f'<li data-manual-entry><a href="../{chapter["slug"]}/#{anchor}"><small>{escape(chapter["label"])}</small><strong>{escape(title)}</strong></a><span class="manual-search-text" hidden>{plain}</span></li>')
-    hub=f'''<div class="manual-meta"><span>Версия приложения {VERSION}</span><span>10 глав · пошаговые инструкции</span><span>Обновлено 27.10.2026</span></div>
+    hub=f'''<div class="manual-meta"><span>Руководство для {VERSION}</span><span>10 глав · пошаговые инструкции</span><span>Обновлено 27.10.2026</span></div>
 <div class="manual-search" data-manual-search hidden><label for="manual-query">Найти настройку или проблему</label><div class="manual-search-row"><input id="manual-query" type="search" placeholder="Например: unknown, очередь, Plus" autocomplete="off" aria-controls="manual-results" aria-describedby="manual-search-hint"><button type="button" data-clear-search>Очистить</button></div><p id="manual-search-hint">Поиск по всем главам. Введи несколько слов: «нет кадра» или «смена бойца».</p><p id="manual-search-status" role="status" aria-live="polite"></p><ul id="manual-results" hidden>'''+''.join(search)+'''</ul></div>
 <noscript><p class="guide-tip">Все главы доступны ниже без JavaScript. Для поиска по странице используй поиск браузера.</p></noscript>
 <section id="routes"><h2>С чего начать</h2><div class="manual-routes"><a href="../guide-start/#first-match">Первый запуск →</a><a href="../guide-errors/#unknown">Стоит или пишет unknown →</a><a href="../guide-queue/#rotation">Нужна смена бойцов →</a><a href="../guide-plus/#activate">Подключить Plus →</a></div></section>

@@ -3,6 +3,7 @@
 from pathlib import Path
 from html import escape
 import json,re
+from arena import arena, english_page
 from manual_content import pages as manual_pages, chapter_nav
 from discovery_content import pages as discovery_pages
 from media_content import pages as media_pages
@@ -59,7 +60,7 @@ CPU / GPU / NNAPI:
   'description': 'Download xlamBOT for Android 8+: Brawl Stars screen recognition, movement, attacks, three play styles and brawler queues. Free APK, setup guide and optional Plus.',
   'heading': 'xlamBOT — Brawl Stars bot for Android', 'label': 'English',
   'lead': 'xlamBOT is a Brawl Stars bot for Android. It reads the game screen and controls movement and attacks through touch input, directly on your device.',
-  'body': '''<h2>xlamBOT 1.2 for Android</h2><p>A free Android APK that recognizes the visible Brawl Stars screen and controls the game using touch gestures. The new dark/lime control panel includes consistent tabs, animated level selectors, a tile-based brawler picker, queues, statistics and Plus.</p><h2 id="features">Free</h2><ul><li>Movement, attacks and automatic abilities.</li><li>Cautious, Universal and Aggressive play styles.</li><li>Normal Autododge and gas avoidance.</li><li>Brawler queues and rotation after matches or net +N trophies.</li><li>Statistics, recovery, compact overlay and stop controls.</li></ul><h2 id="plus">Optional Plus</h2><p>50 Telegram Stars for 30 days, renewed manually. Enhanced Autododge, predictive AutoAim, bush mode, power boxes and cubes, fast reaction, supported GPU/NNAPI acceleration and occasional pins. NPU assignment depends on the device driver. Background gameplay and lock-screen operation are not included.</p><p>Trials have been removed with 1.2; existing paid, VIP and referral access is preserved. Every five new referred users who enter the Telegram bot and confirm channel membership earn the inviter ten additional Plus days. Channel membership gates Telegram/Mini App access, not Android gameplay.</p><h2 id="setup">Get started</h2><ol><li>Download the APK and install it over the existing app.</li><li>Enable xlamBOT in Accessibility and connect the image source.</li><li>Use English in Brawl Stars, standard controls and Trio Showdown for the first test.</li><li>Choose the matching brawler and start. After an update, toggle the accessibility service off and on.</li></ol><h2 id="support">Requirements and support</h2><p>Android 8+, ARM64 / ARMv7 / x86_64. Android 11+ can use accessibility screenshots; Android 8–10 needs system screen capture. Hardware acceleration and app-only capture depend on the device. <a href="../guide/">Detailed Russian manual →</a> · <a href="https://t.me/xlambottt_bot">Plus and referrals →</a>.</p>'''
+  'body': '''<section class="english-help"><h2>How xlamBOT works</h2><p>A free Android APK that recognizes the visible Brawl Stars screen and controls the game using touch gestures. Choose your brawler and play style from the control panel. Stop the bot at any time using the floating button. Using a bot can get your game account banned.</p><h2 id="free">Free</h2><ul><li>Movement, attacks and automatic abilities.</li><li>Tactical, Balanced and Aggressive play styles.</li><li>Normal Autododge and gas avoidance.</li><li>Brawler queues and rotation after matches or net +N trophies.</li><li>Statistics, recovery, compact overlay and stop controls.</li></ul><h2 id="plus">Optional Plus</h2><p>50 Telegram Stars for 30 days, renewed manually. Enhanced Autododge, predictive AutoAim, bush mode, power boxes and cubes, fast reaction, supported GPU/NNAPI acceleration and occasional pins. NPU assignment depends on the device driver. Background gameplay and lock-screen operation are not included.</p><p>Every five new referred users who enter the Telegram bot and confirm channel membership earn the inviter ten additional Plus days. Channel membership gates Telegram/Mini App access, not Android gameplay.</p><h2 id="setup">Get started</h2><ol><li>Download the APK and install it over the existing app.</li><li>Enable xlamBOT in Accessibility and connect the image source.</li><li>Use English in Brawl Stars, standard controls and Trio Showdown for the first test.</li><li>Choose the matching brawler and start. After an update, toggle the accessibility service off and on.</li></ol><h2 id="support">Requirements and support</h2><p>Android 8+, ARM64 / ARMv7 / x86_64. Android 11+ can use accessibility screenshots; Android 8–10 needs system screen capture. Hardware acceleration and app-only capture depend on the device. <a href="../guide/">Detailed Russian manual →</a> · <a href="https://t.me/xlambottt_bot">Plus and referrals →</a>.</p></section>'''
  }
 }
 
@@ -110,6 +111,11 @@ for _slug in ('updates','en','features','media'):
 
 from release_content import apply as apply_release
 apply_release(PAGES)
+# Release updates are prepended by release_content. Keep setup ahead of the archive.
+en_notes, marker, en_guide = PAGES['en']['body'].partition('<section class="english-help">')
+if not marker:
+ raise ValueError('Missing English setup section')
+PAGES['en']['body'] = marker + en_guide + '<h2>Release history</h2>' + en_notes
 
 def video_schema():
  return {'@type':'VideoObject','@id':BASE+'watch/#video','name':'Как играет xlamBOT в Brawl Stars','description':'Реальная запись игры с панелью xlamBOT на Android. Показаны игровой процесс, движение и атаки. Результат одного боя не гарантирует результат следующих матчей.','thumbnailUrl':[BASE+'assets/video-cover.webp'],'contentUrl':BASE+'assets/gameplay.mp4','uploadDate':'2026-10-17T10:52:25+03:00','duration':'PT17.4S','inLanguage':'ru','isFamilyFriendly':True}
@@ -121,10 +127,13 @@ def build():
  home_path=DOCS/'index.html'
  home_text=home_path.read_text(encoding='utf-8')
  version=re.search(r'data-version>([0-9.]+)',home_text).group(1)
+ start, tail = home_text.split('<!-- arena:start -->')
+ _, end = tail.split('<!-- arena:end -->')
+ home_text = start + '<!-- arena:start -->\n' + arena(version, APK) + '\n<!-- arena:end -->' + end
  graph={'@context':'https://schema.org','@graph':[
   {'@type':'WebSite','@id':BASE+'#website','url':BASE,'name':'xlamBOT','alternateName':'xlamBOT Android','inLanguage':['ru','en']},
   {'@type':'WebPage','@id':BASE+'#page','url':BASE,'name':'xlamBOT — бот для Brawl Stars на Android','inLanguage':'ru','dateModified':PAGES['updates']['modified'],'isPartOf':{'@id':BASE+'#website'},'mainEntity':{'@id':BASE+'#app'}},
-  {'@type':'MobileApplication','@id':BASE+'#app','name':'xlamBOT','applicationCategory':'GameApplication','operatingSystem':'Android 8.0 or later','softwareVersion':version,'url':BASE,'downloadUrl':APK,'image':BASE+'assets/social.jpg','screenshot':BASE+'assets/gameplay.webp','releaseNotes':BASE+'updates/','softwareHelp':{'@type':'CreativeWork','url':BASE+'help/'},'creator':{'@type':'Person','name':'Olegu621','url':'https://github.com/Olegu621'},'description':'Бот для Brawl Stars на Android: распознавание экрана, движение, атаки, три стиля и очередь бойцов. Free бесплатен, дополнительные возможности доступны в Plus.','isAccessibleForFree':True,'featureList':['Screen recognition and touch controls','Three play styles','Brawler queues and match statistics','Optional Plus'],'offers':{'@type':'Offer','price':'0','priceCurrency':'USD','description':'Free APK; optional Plus is sold separately in Telegram.'},'sameAs':[REPO,'https://t.me/xlamModz']}
+  {'@type':'MobileApplication','@id':BASE+'#app','name':'xlamBOT','applicationCategory':'GameApplication','operatingSystem':'Android 8.0 or later','softwareVersion':version,'url':BASE,'downloadUrl':APK,'image':BASE+'assets/arena-share.jpg','screenshot':BASE+'assets/gameplay.webp','releaseNotes':BASE+'updates/','softwareHelp':{'@type':'CreativeWork','url':BASE+'help/'},'creator':{'@type':'Person','name':'Olegu621','url':'https://github.com/Olegu621'},'description':'Бот для Brawl Stars на Android: распознавание экрана, движение, атаки, три стиля и очередь бойцов. Free бесплатен, дополнительные возможности доступны в Plus.','isAccessibleForFree':True,'featureList':['Screen recognition and touch controls','Three play styles','Brawler queues and match statistics','Optional Plus'],'offers':{'@type':'Offer','price':'0','priceCurrency':'USD','description':'Free APK; optional Plus is sold separately in Telegram.'},'sameAs':[REPO,'https://t.me/xlamModz']}
  ]}
  home_text=re.sub(r'<script type="application/ld\+json">.*?</script>',lambda match:'<script type="application/ld+json">'+json.dumps(graph,ensure_ascii=False)+'</script>',home_text,flags=re.S)
  home_path.write_text(home_text,encoding='utf-8')
@@ -151,7 +160,7 @@ def build():
   actions='' if page.get('watch') or page.get('manual') else f'<div class="guide-actions"><a class="button button-lime" href="{APK}">{cta} ↗</a><a class="button button-outline" href="https://t.me/xlamModz">Telegram ↗</a></div>'
   if not page.get('manual'):
    actions+=('<p class="guide-tip"><a href="../guide/">Full user manual (Russian): setup, queues, Plus and troubleshooting →</a></p>' if en else '<p class="guide-tip"><a href="../guide/">Нужно подробнее? Полная документация с поиском, примерами и разбором настроек →</a></p>')
-  social_image=BASE+'assets/'+('video-cover.webp' if page.get('watch') else 'social.jpg')
+  social_image=BASE+'assets/'+('video-cover.webp' if page.get('watch') else 'arena-en.jpg' if en else 'social.jpg')
   manual=chapter_nav(slug) if 'chapter' in page else ''
   chapter_crumb='<a href="../guide/">Документация</a><span aria-hidden="true">/</span>' if 'chapter' in page else ''
   tools='<div class="manual-tools" data-manual-tools hidden><button type="button" data-print>Печать / PDF</button><a href="../guide/">Поиск по руководству</a><span role="status" aria-live="polite" id="manual-copy-status"></span></div>' if 'chapter' in page else ''
@@ -165,6 +174,7 @@ def build():
 '''
   if slug=='brawlers':html=html.replace('</head>','<script src="../catalog.js" defer></script></head>')
   html=html.replace('<a href="../updates/">', '<a href="../compatibility/">Совместимость →</a><a href="../brawlers/">Каталог бойцов →</a><a href="../updates/">')
+  if en:html=english_page(html,version,APK,page["body"])
   directory=DOCS/slug;directory.mkdir(exist_ok=True)
   (directory/'index.html').write_text(html,encoding='utf-8')
  sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n'

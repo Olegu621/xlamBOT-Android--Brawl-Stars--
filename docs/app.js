@@ -25,35 +25,20 @@ tabs.forEach((tab,index) => {
     if (next) { event.preventDefault(); selectStyle(next); next.focus(); }
   });
 });
-const dialog = document.querySelector('#video-dialog');
-const video = document.querySelector('#game-video');
-let videoTrigger;
-document.querySelectorAll('[data-watch]').forEach(trigger => trigger.addEventListener('click', event => {
-  if (typeof dialog.showModal !== 'function') return;
-  event.preventDefault();
-  videoTrigger = trigger;
-  dialog.showModal();
-  document.body.style.overflow = 'hidden';
-  video.play().catch(() => {});
-}));
-document.querySelector('.close-video').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', event => {
-  const box = dialog.getBoundingClientRect();
-  if (event.target === dialog && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) dialog.close();
-});
-dialog.addEventListener('close', () => {
-  video.pause();
-  document.body.style.overflow = '';
-  videoTrigger?.focus();
-});
 function revealAnchor() {
-  const id = decodeURIComponent(location.hash.slice(1));
+  const id = location.hash.slice(1);
   const target = id ? document.getElementById(id) : null;
-  if (target?.matches('details')) { target.hidden = false; target.open = true; }
+  if (target?.matches('details')) {
+    if (target.hidden) {
+      const search = document.querySelector('#faq-search');
+      search.value = '';
+      search.dispatchEvent(new Event('input'));
+    }
+    target.open = true;
+    target.scrollIntoView();
+  }
 }
 window.addEventListener('hashchange', revealAnchor);
-revealAnchor();
-document.querySelectorAll('.mobile-menu a').forEach(link => link.addEventListener('click', () => { link.closest('details').open = false; }));
 const faqSearch = document.querySelector('#faq-search');
 faqSearch?.addEventListener('input', () => {
   const query = faqSearch.value.trim().toLocaleLowerCase('ru');
@@ -64,11 +49,5 @@ faqSearch?.addEventListener('input', () => {
   });
   document.querySelector('#faq-empty').hidden = visible > 0;
 });
-if ('IntersectionObserver' in window) {
-  const sticky = document.querySelector('.mobile-download');
-  const observed = new Set();
-  new IntersectionObserver(entries => {
-    entries.forEach(entry => entry.isIntersecting ? observed.add(entry.target.id) : observed.delete(entry.target.id));
-    sticky.classList.toggle('hidden', observed.size > 0);
-  }, {threshold: 0.12}).observe(document.querySelector('#download'));
-}
+
+revealAnchor();

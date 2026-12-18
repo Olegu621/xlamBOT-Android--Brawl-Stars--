@@ -96,6 +96,13 @@ def check():
     assert f'data-release href="{REPO}/releases/tag/v{version}"' in home
     anchor='v'+version.replace('.','')
     assert f'updates/#{anchor}' in home
+    english=(ROOT/'docs/en/index.html').read_text(encoding='utf-8')
+    assert re.findall(r'data-version>([0-9.]+)<',english)==[version]
+    assert re.findall(r'data-apk\s+href="([^"]+)"',english)==[APK]
+    for html,card in [(home,'arena-share.jpg'),(english,'arena-en.jpg')]:
+        assert html.count('assets/'+card)>=2 and (ROOT/'docs/assets'/card).is_file()
+        assert 'id="video-dialog"' in html and 'data-watch' in html
+        assert 'assets/arena-small.webp' in html and 'assets/arena.webp' in html
     for slug in ('updates','en'):
         page=pages[(ROOT/'docs'/slug/'index.html').resolve()]
         assert anchor in page.ids and f'{REPO}/releases/download/v{version}/xlamBOT.apk' in page.links,slug
